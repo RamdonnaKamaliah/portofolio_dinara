@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dinara Savira Lubis</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- AOS CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            blush: {
+              50: '#fff1f5',
+              100: '#ffe4ec',
+              200: '#fecdd9',
+              300: '#fda4bc',
+              400: '#fb7197',
+              500: '#f43f74',
+              600: '#e11d5c',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Theme Init (hindari flash tema saat reload) -->
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  <script defer src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+</head>
+<body class="bg-[#fdfbfc] text-zinc-800 dark:bg-[#0c0a0d] dark:text-zinc-100 antialiased selection:bg-blush-200 selection:text-blush-600 dark:selection:bg-blush-500/30 dark:selection:text-blush-200 transition-colors duration-300 overflow-x-hidden">
+
+  <!-- Soft Ambient Glow Background -->
+  <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
+    <div class="absolute -top-24 -left-24 w-80 sm:w-96 h-80 sm:h-96 rounded-full bg-blush-200/50 dark:bg-blush-500/15 blur-3xl"></div>
+    <div class="absolute top-1/3 -right-24 w-80 sm:w-96 h-80 sm:h-96 rounded-full bg-rose-200/40 dark:bg-fuchsia-500/10 blur-3xl"></div>
+  </div>
+
+  <!-- Floating Pill Navbar + Mobile Hamburger -->
+  <header class="sticky top-3 sm:top-4 z-50 px-3 sm:px-4">
+    <nav class="max-w-3xl mx-auto rounded-3xl sm:rounded-full bg-white/85 dark:bg-zinc-900/85 backdrop-blur-xl border border-white/70 dark:border-zinc-800/80 shadow-lg shadow-blush-500/5">
+      <div class="px-4 sm:px-6 h-14 flex items-center justify-between">
+        <a href="#" class="font-extrabold text-base tracking-tight text-zinc-900 dark:text-white">
+          dinara<span class="text-blush-500">.</span>
+        </a>
+
+        <!-- Desktop Links -->
+        <div class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-600 dark:text-zinc-300">
+          <a href="#about" class="hover:text-blush-500 transition">About</a>
+          <a href="#projects" class="hover:text-blush-500 transition">Project</a>
+          <a href="#experience" class="hover:text-blush-500 transition">Experience</a>
+          <a href="#skill" class="hover:text-blush-500 transition">Skill</a>
+          <a href="#socials" class="hover:text-blush-500 transition">Accounts</a>
+          <a href="#contact" class="hover:text-blush-500 transition">Contact</a>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Ganti tema"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 hover:bg-blush-100 dark:hover:bg-blush-500/20 hover:text-blush-600 dark:hover:text-blush-300 transition text-xs font-semibold"
+          >
+            <span id="theme-icon">🌙</span>
+            <span id="theme-label" class="hidden sm:inline">Dark</span>
+          </button>
+
+          <!-- Hamburger Button (Mobile Only) -->
+          <button
+            id="menu-toggle"
+            type="button"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-100 hover:bg-blush-100 dark:hover:bg-blush-500/20 transition"
+          >
+            <svg id="icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="md:hidden hidden px-4 pb-4 pt-1 border-t border-zinc-200/70 dark:border-zinc-800/80">
+        <div class="flex flex-col gap-1 pt-2 text-sm font-medium">
+          <a href="#about" class="mobile-link px-3.5 py-2.5 rounded-2xl text-zinc-700 dark:text-zinc-200 hover:bg-blush-50 dark:hover:bg-blush-500/15 hover:text-blush-600 dark:hover:text-blush-300 transition">About</a>
+          <a href="#projects" class="mobile-link px-3.5 py-2.5 rounded-2xl text-zinc-700 dark:text-zinc-200 hover:bg-blush-50 dark:hover:bg-blush-500/15 hover:text-blush-600 dark:hover:text-blush-300 transition">Project</a>
+          <a href="#experience" class="mobile-link px-3.5 py-2.5 rounded-2xl text-zinc-700 dark:text-zinc-200 hover:bg-blush-50 dark:hover:bg-blush-500/15 hover:text-blush-600 dark:hover:text-blush-300 transition">Experience</a>
+          <a href="#skill" class="mobile-link px-3.5 py-2.5 rounded-2xl text-zinc-700 dark:text-zinc-200 hover:bg-blush-50 dark:hover:bg-blush-500/15 hover:text-blush-600 dark:hover:text-blush-300 transition">Skill</a>
+          <a href="#socials" class="mobile-link px-3.5 py-2.5 rounded-2xl text-zinc-700 dark:text-zinc-200 hover:bg-blush-50 dark:hover:bg-blush-500/15 hover:text-blush-600 dark:hover:text-blush-300 transition">Accounts</a>
+          <a href="#contact" class="mobile-link mt-1 px-3.5 py-2.5 rounded-2xl bg-gradient-to-r from-blush-500 to-rose-500 text-white font-semibold text-center transition">Contact Me</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 1. HERO SECTION + FOTO (Mobile-First Polish) -->
+  <section class="max-w-5xl mx-auto px-5 pt-10 pb-16 sm:pt-16 sm:pb-20 md:pt-24 md:pb-28">
+    <div class="grid md:grid-cols-12 gap-10 md:gap-12 items-center">
+
+      <!-- Foto di atas pada mobile agar langsung mencuri perhatian -->
+      <div class="order-1 md:order-2 md:col-span-5 flex justify-center md:justify-end" data-aos="flip-right">
+        <div class="relative w-56 sm:w-64 md:w-72">
+          <div class="absolute -inset-2.5 sm:-inset-3 rounded-[2.25rem] sm:rounded-[2.5rem] bg-gradient-to-tr from-blush-300/65 via-rose-200/45 to-fuchsia-200/55 dark:from-blush-500/30 dark:to-fuchsia-500/20 rotate-3 blur-sm"></div>
+          <div class="relative aspect-[4/5] rounded-[1.85rem] sm:rounded-[2rem] overflow-hidden bg-blush-100 dark:bg-zinc-900 ring-4 ring-white dark:ring-zinc-900 shadow-2xl">
+            <img
+              src="img/ara.jpeg"
+              alt="Dinara Savira Lubis"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <!-- Floating Badge (aman di mobile & desktop) -->
+          <div class="absolute -bottom-3 right-3 sm:-bottom-4 sm:right-auto sm:-left-4 px-3.5 py-2 rounded-2xl bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md border border-zinc-100 dark:border-zinc-800 shadow-xl">
+            <p class="text-[10px] font-medium text-zinc-500 dark:text-zinc-400">Managing</p>
+            <p class="text-xs sm:text-sm font-extrabold text-zinc-900 dark:text-white">3 Active Accounts</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Teks Hero -->
+      <div class="order-2 md:order-1 md:col-span-7 space-y-5 sm:space-y-6 text-center md:text-left" data-aos="fade-right">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-zinc-900 border border-blush-200/80 dark:border-blush-500/30 shadow-sm text-[11px] sm:text-xs font-semibold text-blush-600 dark:text-blush-300">
+          <span class="w-2 h-2 rounded-full bg-blush-500 animate-pulse"></span>
+          Marketing • Content • Video
+        </div>
+
+        <h1 class="text-[2.1rem] sm:text-5xl md:text-6xl font-extrabold tracking-tight text-zinc-900 dark:text-white leading-[1.12]">
+          Crafting Stories<br />
+          That <span class="bg-gradient-to-r from-blush-500 via-rose-400 to-fuchsia-500 bg-clip-text text-transparent">Stop the Scroll.</span>
+        </h1>
+
+        <p class="text-sm sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl mx-auto md:mx-0">
+          Halo! Saya <strong class="text-zinc-900 dark:text-white">Dinara Savira Lubis</strong> — lulusan Broadcasting &amp; Perfilman SMKN 1 Ciomas yang fokus pada <em>content creation</em>, produksi video, dan strategi media sosial.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center md:justify-start gap-3 pt-1">
+          <a href="#projects" class="px-6 py-3.5 rounded-full bg-gradient-to-r from-blush-500 to-rose-500 text-white font-semibold text-sm hover:opacity-90 transition shadow-md shadow-blush-500/25 text-center">
+            Tonton Karya Video
+          </a>
+          <a href="#contact" class="px-6 py-3.5 rounded-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-800 dark:text-zinc-100 font-semibold text-sm hover:border-blush-400 transition text-center">
+            Let’s Talk →
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+ 
+<!-- 2. ABOUT SECTION  -->
+<!-- 2. ABOUT SECTION (Creative Editorial Bento) -->
+<section id="about" class="max-w-5xl mx-auto px-5 py-12 sm:py-16">
+  <div class="mb-8 sm:mb-10 text-center md:text-left">
+    <p class="text-xs font-bold uppercase tracking-[0.2em] text-blush-500 mb-2" data-aos="fade-right">About Me</p>
+    <h2 class="text-2xl sm:text-4xl font-extrabold text-zinc-900 dark:text-white tracking-tight" data-aos="fade-right">Behind the Camera &amp; Strategy</h2>
+  </div>
+
+  <div class="grid md:grid-cols-12 gap-4 sm:gap-5">
+    <!-- Narrative Card + Soft Glow -->
+    <div
+      data-aos="zoom-in"
+      class="relative overflow-hidden md:col-span-7 p-6 sm:p-8 rounded-3xl bg-white/85 dark:bg-zinc-900/75 backdrop-blur-sm border border-zinc-200/80 dark:border-zinc-800 flex flex-col justify-between"
+    >
+      <div class="pointer-events-none -right-12 -top-12 absolute w-44 h-44 rounded-full bg-blush-300/25 dark:bg-blush-500/15 blur-2xl"></div>
+
+      <div class="relative space-y-4">
+        <span class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-blush-600 dark:text-blush-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-blush-500"></span>
+          Storyteller &amp; Marketer
+        </span>
+        <p class="text-zinc-700 dark:text-zinc-200 leading-relaxed text-sm sm:text-base font-medium">
+          Berdomisili di Ciomas, Kabupaten Bogor. Terbiasa terjun langsung dari proses <em>ideation</em>, pengambilan gambar sebagai <strong>camera person</strong>, editing dengan CapCut, hingga merancang konten promosi yang relevan untuk audiens digital.
+        </p>
+      </div>
+
+      <!-- Mini Identity Strip -->
+      <div class="relative mt-6 pt-5 border-t border-zinc-200/70 dark:border-zinc-800 grid grid-cols-3 gap-2 text-center sm:text-left">
+        <div>
+          <p class="text-[10px] uppercase tracking-wider text-zinc-400">Base</p>
+          <p class="text-xs sm:text-sm font-bold text-zinc-900 dark:text-white">Bogor</p>
+        </div>
+        <div>
+          <p class="text-[10px] uppercase tracking-wider text-zinc-400">Workflow</p>
+          <p class="text-xs sm:text-sm font-bold text-zinc-900 dark:text-white">Shoot → Edit</p>
+        </div>
+        <div>
+          <p class="text-[10px] uppercase tracking-wider text-zinc-400">Focus</p>
+          <p class="text-xs sm:text-sm font-bold text-blush-500">Growth</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Education Card + Accent Frame -->
+    <div
+      data-aos="zoom-in-up"
+      data-aos-delay="100"
+      class="md:col-span-5 p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-blush-50 to-white dark:from-zinc-900 dark:to-[#181219] border border-blush-200/80 dark:border-blush-500/25 flex flex-col justify-between shadow-lg shadow-blush-500/5"
+    >
+      <div class="flex items-center justify-between gap-2">
+        <span class="px-3 py-1 rounded-full bg-blush-500 text-white text-xs font-semibold shadow-sm shadow-blush-500/25">
+          Education
+        </span>
+        <span class="text-xs font-semibold text-zinc-400">Fresh Grad</span>
+      </div>
+
+      <div class="mt-6 space-y-2">
+        <h3 class="text-xl sm:text-2xl font-extrabold text-zinc-900 dark:text-white">SMKN 1 Ciomas</h3>
+        <p class="text-sm font-semibold text-blush-600 dark:text-blush-300">Broadcasting dan Perfilman</p>
+        <p class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed pt-1">
+          Mempelajari produksi audio-visual, teknik kamera, penyutradaraan dasar, dan komunikasi kreatif.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+  <!-- 3. PROJECTS (CLEAN BORDERLESS MP4 VIDEOS) -->
+  <section id="projects" class="max-w-5xl mx-auto px-5 py-14 sm:py-20">
+  <div
+    data-aos="fade-up"
+    data-aos-duration="600"
+    class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8 sm:mb-10 text-center sm:text-left"
+  >
+    <div>
+      <p class="text-xs font-bold uppercase tracking-[0.2em] text-blush-500 mb-2" data-aos="fade-right">Selected Works</p>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-zinc-900 dark:text-white tracking-tight" data-aos="fade-right">Video Showcase</h2>
+    </div>
+    <div class="mx-auto sm:mx-0 px-4 py-2 rounded-full bg-white/80 dark:bg-zinc-900 border border-zinc-200/70 dark:border-zinc-800 text-xs font-semibold text-zinc-600 dark:text-zinc-300 w-fit">
+      Total 5 Video: <span id="total-views" class="text-blush-500 font-extrabold ml-1">0 views</span>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+    <article
+      data-aos="fade-up"
+      data-aos-delay="0"
+      data-aos-duration="650"
+      class="group relative aspect-[9/16] rounded-[1.75rem] overflow-hidden bg-zinc-950 shadow-xl shadow-zinc-900/10 dark:shadow-black/40"
+    >
+      <video controls preload="metadata" playsinline class="w-full h-full object-cover">
+        <source src="vidio/vidio-1.mp4" type="video/mp4" />
+      </video>
+      <span class="video-likes pointer-events-none absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md text-white text-xs font-bold" data-likes="3371">♥ 3371 ~</span>
+      <span class="video-views pointer-events-none absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md text-white text-xs font-bold" data-views="54200">54,2 rb views ~ </span>
+    </article>
+
+    <article
+      data-aos="fade-up"
+      data-aos-delay="80"
+      data-aos-duration="650"
+      class="group relative aspect-[9/16] rounded-[1.75rem] overflow-hidden bg-zinc-950 shadow-xl shadow-zinc-900/10 dark:shadow-black/40"
+    >
+      <video controls preload="metadata" playsinline class="w-full h-full object-cover">
+        <source src="vidio/vidio-2.mp4" type="video/mp4" />
+      </video>
+      <span class="video-likes pointer-events-none absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md text-white text-xs font-bold" data-likes="0">♥ 13 ~</span>
+      <span class="video-views pointer-events-none absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md text-white text-xs font-bold" data-views="361">361 views</span>
+    </article>
+
+    <article
+      data-aos="fade-up"
+      data-aos-delay="160"
+      data-aos-duration="650"
+      class="group relative aspect-[9/16] rounded-[1.75rem] overflow-hidden bg-zinc-950 shadow-xl shadow-zinc-900/10 dark:shadow-black/40"
+    >
+      <video controls preload="metadata" playsinline class="w-full h-full object-cover">
+        <source src="vidio/vidio-3.mp4" type="video/mp4" />
+      </video>
+      <span class="video-likes pointer-events-none absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md text-white text-xs font-bold" data-likes="22">♥ 22 ~</span>
+      <span class="video-views pointer-events-none absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md text-white text-xs font-bold" data-views="1228">1.228 views</span>
+    </article>
+
+    <article
+      data-aos="fade-up"
+      data-aos-delay="240"
+      data-aos-duration="650"
+      class="group relative aspect-[9/16] rounded-[1.75rem] overflow-hidden bg-zinc-950 shadow-xl shadow-zinc-900/10 dark:shadow-black/40"
+    >
+      <video controls preload="metadata" playsinline class="w-full h-full object-cover">
+        <source src="vidio/vidio-4.mp4" type="video/mp4" />
+      </video>
+      <span class="video-likes pointer-events-none absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md text-white text-xs font-bold" data-likes="16">♥ 16 ~</span>
+      <span class="video-views pointer-events-none absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md text-white text-xs font-bold" data-views="867">867 views</span>
+    </article>
+
+    <article
+      data-aos="fade-up"
+      data-aos-delay="320"
+      data-aos-duration="650"
+      class="group relative aspect-[9/16] rounded-[1.75rem] overflow-hidden bg-zinc-950 shadow-xl shadow-zinc-900/10 dark:shadow-black/40"
+    >
+      <video controls preload="metadata" playsinline class="w-full h-full object-cover">
+        <source src="vidio/vidio-5_.mp4" type="video/mp4" />
+      </video>
+      <span class="video-likes pointer-events-none absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md text-white text-xs font-bold" data-likes="20">♥ 20 ~</span>
+      <span class="video-views pointer-events-none absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md text-white text-xs font-bold" data-views="888">888</span>
+    </article>
+  </div>
+</section>
+
+<!-- EXPERIENCE SECTION (Timeline Card Style) -->
+<section id="experience" class="max-w-5xl mx-auto px-5 py-12 sm:py-16">
+  <div class="mb-8 sm:mb-10 text-center md:text-left" data-aos="fade-right">
+    <p class="text-xs font-bold uppercase tracking-[0.2em] text-blush-500 mb-2">Experience</p>
+    <h2 class="text-2xl sm:text-4xl font-extrabold text-zinc-900 dark:text-white tracking-tight">Work &amp; Internship Journey</h2>
+  </div>
+
+  <div class="space-y-5">
+    <!-- Pengalaman 1: PT. MODBIS -->
+    <div
+      data-aos="fade-up"
+      data-aos-duration="650"
+      class="p-6 sm:p-8 rounded-3xl bg-white/85 dark:bg-[#141118]/90 border border-zinc-200/80 dark:border-zinc-800/90 shadow-lg shadow-zinc-900/5 dark:shadow-black/30"
+    >
+      <!-- Header Perusahaan -->
+      <div class="flex items-start gap-4 mb-6">
+        <div class="shrink-0 w-12 h-12 rounded-2xl bg-blush-400/90 dark:bg-blush-500 flex items-center justify-center text-white shadow-md shadow-blush-500/20">
+          <!-- Ikon Gedung -->
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4M9 9h.01M15 9h.01M9 13h.01M15 13h.01" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-lg sm:text-xl font-extrabold text-zinc-900 dark:text-white">PT. MODBIS PROPERTI INTERNASIONAL</h3>
+          <p class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">Full-time • Juni 2026 – Sekarang</p>
+        </div>
+      </div>
+
+      <!-- Timeline List -->
+      <div class="relative pl-7 space-y-6 before:content-[''] before:absolute before:left-[5px] before:top-2 before:bottom-2 before:w-px before:bg-zinc-200 dark:before:bg-zinc-700/80">
+        <div class="relative">
+          <span class="absolute -left-7 top-1.5 w-3 h-3 rounded-full bg-blush-500 ring-4 ring-white dark:ring-[#141118]"></span>
+          <h4 class="text-base sm:text-lg font-bold text-zinc-900 dark:text-white">Marketing</h4>
+          <p class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mb-2">Juni 2026 – Sekarang</p>
+          <p class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed mb-3">
+            Mengembangkan konten promosi visual, merancang ide campaign, dan mendukung strategi media sosial untuk meningkatkan brand awareness.
+          </p>
+          <p class="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+            <span class="text-blush-500">◇</span>
+            Content Creation, Social Media Management, Campaign Ideation
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pengalaman 2: PT. Tribun Digital Online -->
+    <div
+      data-aos="fade-up"
+      data-aos-delay="100"
+      data-aos-duration="650"
+      class="p-6 sm:p-8 rounded-3xl bg-white/85 dark:bg-[#141118]/90 border border-zinc-200/80 dark:border-zinc-800/90 shadow-lg shadow-zinc-900/5 dark:shadow-black/30"
+    >
+      <!-- Header Perusahaan -->
+      <div class="flex items-start gap-4 mb-6">
+        <div class="shrink-0 w-12 h-12 rounded-2xl bg-blush-400/90 dark:bg-blush-500 flex items-center justify-center text-white shadow-md shadow-blush-500/20">
+          <!-- Ikon Kamera / Gedung -->
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4M9 9h.01M15 9h.01M9 13h.01M15 13h.01" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-lg sm:text-xl font-extrabold text-zinc-900 dark:text-white">PT. Tribun Digital Online</h3>
+          <p class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">PKL • 10 Nov 2025 – 10 Feb 2026</p>
+        </div>
+      </div>
+
+      <!-- Timeline List -->
+      <div class="relative pl-7 space-y-6 before:content-[''] before:absolute before:left-[5px] before:top-2 before:bottom-2 before:w-px before:bg-zinc-200 dark:before:bg-zinc-700/80">
+        <div class="relative">
+          <span class="absolute -left-7 top-1.5 w-3 h-3 rounded-full bg-blush-500 ring-4 ring-white dark:ring-[#141118]"></span>
+          <h4 class="text-base sm:text-lg font-bold text-zinc-900 dark:text-white">Video Production &amp; Camera Person</h4>
+          <p class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mb-2">10 Nov 2025 – 10 Feb 2026 • 3 bln</p>
+          <p class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed mb-3">
+            Terlibat dalam produksi video liputan UMKM dan destinasi wisata untuk kebutuhan konten jurnalistik.
+          </p>
+          <p class="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+            <span class="text-blush-500">◇</span>
+            Camera Operation, Video Production, CapCut
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Skill -->
+
+  <!-- Soft Skills (Dengan Ilustrasi Custom) -->
+ <section id="skill" class="max-w-5xl mx-auto px-4 sm:px-5 py-12 sm:py-16">
+  <!-- Header -->
+  <div class="mb-8 sm:mb-10 text-center md:text-left">
+    <p class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-blush-500 mb-1.5 sm:mb-2" data-aos="fade-right">
+      Skills &amp; Tools
+    </p>
+    <h2 class="text-2xl sm:text-4xl font-extrabold text-zinc-900 dark:text-white tracking-tight" data-aos="fade-right">
+      Core Capabilities
+    </h2>
+  </div>
+
+  <!-- Technical / Tools -->
+  <div class="mb-10 sm:mb-12">
+    <p class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-zinc-400 dark:text-zinc-500 mb-4 text-center md:text-left" data-aos="fade-right">
+      Tools &amp; Production
+    </p>
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 sm:gap-5">
+      <!-- CapCut -->
+      <div
+        data-aos="zoom-in"
+        class="group p-4 rounded-3xl bg-white/85 dark:bg-zinc-900/75 border border-zinc-200/80 dark:border-zinc-800 hover:border-blush-400/80 hover:shadow-md transition-all duration-200 flex flex-col sm:flex-row items-center text-center sm:text-left gap-3 sm:gap-3.5"
+      >
+        <div class="shrink-0 w-14 h-14 p-1.5 rounded-[1.15rem] rounded-tr-md bg-sky-200/80 dark:bg-sky-500/20 -rotate-2 group-hover:rotate-0 transition-transform duration-200 shadow-sm">
+          <img
+            src="img/logo_capcut.jpg"
+            alt="CapCut"
+            class="w-full h-full object-cover rounded-xl bg-white"
+          />
+        </div>
+        <div class="min-w-0 w-full">
+          <h3 class="font-bold text-sm sm:text-base text-zinc-900 dark:text-white">CapCut</h3>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Video Editing</p>
+        </div>
+      </div>
+
+      <!-- Canva -->
+      <div
+        data-aos="zoom-in"
+        data-aos-delay="70"
+        class="group p-4 rounded-3xl bg-white/85 dark:bg-zinc-900/75 border border-zinc-200/80 dark:border-zinc-800 hover:border-blush-400/80 hover:shadow-md transition-all duration-200 flex flex-col sm:flex-row items-center text-center sm:text-left gap-3 sm:gap-3.5"
+      >
+        <div class="shrink-0 w-14 h-14 p-1.5 rounded-[1.15rem] rounded-tl-md bg-emerald-200/80 dark:bg-emerald-500/20 rotate-2 group-hover:rotate-0 transition-transform duration-200 shadow-sm">
+          <img
+            src="img/4605775114958643264.jpeg"
+            alt="Canva"
+            class="w-full h-full object-cover rounded-xl bg-white"
+          />
+        </div>
+        <div class="min-w-0 w-full">
+          <h3 class="font-bold text-sm sm:text-base text-zinc-900 dark:text-white">Canva</h3>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Feed &amp; Poster Design</p>
+        </div>
+      </div>
+
+      <!-- MS Word & Excel (Full width di mobile tapi rapi horizontal) -->
+      <div
+        data-aos="zoom-in"
+        data-aos-delay="140"
+        class="col-span-2 sm:col-span-1 group p-4 rounded-3xl bg-white/85 dark:bg-zinc-900/75 border border-zinc-200/80 dark:border-zinc-800 hover:border-blush-400/80 hover:shadow-md transition-all duration-200 flex flex-row items-center text-left gap-4 sm:gap-3.5"
+      >
+        <div class="shrink-0 w-14 h-14 p-1.5 rounded-[1.15rem] rounded-br-md bg-violet-200/80 dark:bg-violet-500/20 -rotate-1 group-hover:rotate-0 transition-transform duration-200 shadow-sm">
+          <img
+            src="img/Microsoft Word Logo PNG Vector (SVG) Free Download.jpeg"
+            alt="MS Word & Excel"
+            class="w-full h-full object-cover rounded-xl bg-white"
+          />
+        </div>
+        <div class="min-w-0 flex-1">
+          <h3 class="font-bold text-sm sm:text-base text-zinc-900 dark:text-white">MS Word &amp; Excel</h3>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Docs, Report &amp; Recap</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-Technical / Soft Skills (Dengan Ikon SVG Custom) -->
+  <div>
+    <p class="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-zinc-400 dark:text-zinc-500 mb-4 text-center md:text-left" data-aos="fade-right">
+      Soft Skills
+    </p>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-5">
+      <!-- Camera Operation -->
+      <div
+        data-aos="zoom-in"
+        class="group p-4 rounded-3xl bg-white/85 dark:bg-zinc-900/75 border border-zinc-200/80 dark:border-zinc-800 hover:border-blush-400/80 hover:shadow-md transition-all duration-200 flex items-center justify-between gap-3.5"
+      >
+        <div class="flex items-center gap-3.5 min-w-0">
+          <!-- Icon SVG Camera -->
+          <div class="shrink-0 w-12 h-12 rounded-2xl bg-blush-100/90 dark:bg-blush-500/20 text-blush-600 dark:text-blush-300 flex items-center justify-center -rotate-2 group-hover:rotate-0 transition-transform duration-200 shadow-sm">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+              <circle cx="12" cy="13" r="3"/>
+              <path d="M18 10h.01"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h3 class="font-bold text-sm sm:text-base text-zinc-900 dark:text-white leading-tight">Camera Op</h3>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Framing &amp; Shoot</p>
+          </div>
+        </div>
+        <span class="shrink-0 px-2.5 py-1 rounded-full bg-blush-50 dark:bg-blush-500/15 text-blush-600 dark:text-blush-300 text-[10px] font-bold uppercase tracking-wider">
+          Visual
+        </span>
+      </div>
+
+      <!-- Public Speaking -->
+      <div
+        data-aos="zoom-in"
+        data-aos-delay="80"
+        class="group p-4 rounded-3xl bg-white/85 dark:bg-zinc-900/75 border border-zinc-200/80 dark:border-zinc-800 hover:border-rose-400/80 hover:shadow-md transition-all duration-200 flex items-center justify-between gap-3.5"
+      >
+        <div class="flex items-center gap-3.5 min-w-0">
+          <!-- Icon SVG Microphone -->
+          <div class="shrink-0 w-12 h-12 rounded-2xl bg-rose-100/90 dark:bg-rose-500/20 text-rose-600 dark:text-rose-300 flex items-center justify-center rotate-2 group-hover:rotate-0 transition-transform duration-200 shadow-sm">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+              <line x1="12" x2="12" y1="19" y2="22"/>
+              <line x1="8" x2="16" y1="22" y2="22"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h3 class="font-bold text-sm sm:text-base text-zinc-900 dark:text-white leading-tight">Public Speaking</h3>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Hosting &amp; Pitch</p>
+          </div>
+        </div>
+        <span class="shrink-0 px-2.5 py-1 rounded-full bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-300 text-[10px] font-bold uppercase tracking-wider">
+          Comm
+        </span>
+      </div>
+
+      <!-- Berfikir Kreatif -->
+      <div
+        data-aos="zoom-in"
+        data-aos-delay="160"
+        class="group p-4 rounded-3xl bg-white/85 dark:bg-zinc-900/75 border border-zinc-200/80 dark:border-zinc-800 hover:border-amber-400/80 hover:shadow-md transition-all duration-200 flex items-center justify-between gap-3.5"
+      >
+        <div class="flex items-center gap-3.5 min-w-0">
+          <!-- Icon SVG Lightbulb / Spark -->
+          <div class="shrink-0 w-12 h-12 rounded-2xl bg-amber-100/90 dark:bg-amber-500/20 text-amber-600 dark:text-amber-300 flex items-center justify-center -rotate-1 group-hover:rotate-0 transition-transform duration-200 shadow-sm">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/>
+              <path d="M9 18h6"/>
+              <path d="M10 22h4"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h3 class="font-bold text-sm sm:text-base text-zinc-900 dark:text-white leading-tight">Creative Thinking</h3>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">Berfikir Kreatif</p>
+          </div>
+        </div>
+        <span class="shrink-0 px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[10px] font-bold uppercase tracking-wider">
+          Idea
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- 4. MEDSOS YANG DIKELOLA & PRIBADI -->
+  <section id="socials" class="max-w-5xl mx-auto px-5 py-12 sm:py-16 space-y-10 sm:space-y-12">
+    <div>
+      <p class="text-xs font-bold uppercase tracking-[0.2em] text-blush-500 mb-2 text-center md:text-left">Social Media Management</p>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-zinc-900 dark:text-white tracking-tight mb-6 sm:mb-8 text-center md:text-left">Akun yang Dikelola</h2>
+
+      <div class="grid md:grid-cols-3 gap-4 sm:gap-5">
+  <div
+    data-aos="fade-up"
+    class="p-6 rounded-3xl bg-white/80 dark:bg-zinc-900/70 border border-zinc-200/70 dark:border-zinc-800 hover:-translate-y-1 transition duration-200"
+  >
+    <span class="inline-block px-3 py-1 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-[11px] font-bold mb-4">TikTok</span>
+    <h3 class="font-extrabold text-lg text-zinc-900 dark:text-white">KOST DEKAT IPB</h3>
+    <p class="text-sm text-blush-500 font-medium mb-3">@kost.dekat.ipb</p>
+    <p class="text-xs text-zinc-500 dark:text-zinc-400">1.612 Pengikut • 131,5 rb Suka</p>
+  </div>
+
+  <div
+    data-aos="fade-up"
+    data-aos-delay="100"
+    class="p-6 rounded-3xl bg-white/80 dark:bg-zinc-900/70 border border-zinc-200/70 dark:border-zinc-800 hover:-translate-y-1 transition duration-200"
+  >
+    <span class="inline-block px-3 py-1 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-[11px] font-bold mb-4">TikTok</span>
+    <h3 class="font-extrabold text-lg text-zinc-900 dark:text-white">SKS Living</h3>
+    <p class="text-sm text-blush-500 font-medium mb-3">@sks.living</p>
+    <p class="text-xs text-zinc-500 dark:text-zinc-400">1.961 Pengikut • 83,3 rb Suka</p>
+  </div>
+
+  <div
+    data-aos="fade-up"
+    data-aos-delay="200"
+    class="p-6 rounded-3xl bg-white/80 dark:bg-zinc-900/70 border border-zinc-200/70 dark:border-zinc-800 hover:-translate-y-1 transition duration-200"
+  >
+    <span class="inline-block px-3 py-1 rounded-full bg-gradient-to-r from-blush-500 to-fuchsia-500 text-white text-[11px] font-bold mb-4">Instagram</span>
+    <h3 class="font-extrabold text-lg text-zinc-900 dark:text-white">Kost BOGRS atau 3SKS</h3>
+    <p class="text-sm text-blush-500 font-medium mb-3">@botanicalgardensuite...</p>
+    <p class="text-xs text-zinc-500 dark:text-zinc-400">2.447 Pengikut • 389 Postingan</p>
+  </div>
+</div>
+    </div>
+
+    <div>
+  <h3 class="text-lg font-bold text-zinc-900 dark:text-white mb-4 text-center md:text-left" data-aos="fade-right">
+    Personal Socials
+  </h3>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+    <!-- Instagram -->
+    <a
+      href="https://www.instagram.com/callrxy?bqrl=Y3o4YWptbzVib2tx"
+      target="_blank"
+      rel="noopener noreferrer"
+      data-aos="fade-up"
+      class="group relative overflow-hidden flex items-center justify-between gap-4 px-5 py-4 rounded-2xl bg-white/85 dark:bg-zinc-900/75 backdrop-blur-sm border border-zinc-200/80 dark:border-zinc-800 hover:border-blush-400/80 dark:hover:border-blush-500/50 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blush-500/10 transition-all duration-200"
+    >
+      <div class="flex items-center gap-3.5 min-w-0">
+        <span class="shrink-0 w-11 h-11 rounded-xl bg-gradient-to-tr from-amber-400 via-blush-500 to-fuchsia-600 text-white flex items-center justify-center shadow-md shadow-blush-500/20 group-hover:scale-105 transition-transform duration-200">
+          <!-- Logo Instagram -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+          </svg>
+        </span>
+        <div class="min-w-0">
+          <p class="text-sm font-bold text-zinc-900 dark:text-white truncate">Instagram</p>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 truncate">@callrxy</p>
+        </div>
+      </div>
+
+      <span class="shrink-0 inline-flex items-center gap-1 text-xs font-bold text-blush-500 group-hover:translate-x-1 transition-transform duration-200">
+        Visit <span aria-hidden="true">→</span>
+      </span>
+    </a>
+
+    <!-- TikTok -->
+    <a
+      href="https://www.tiktok.com/@dailysdydy_?_r=1&_t=ZS-9CY0N793OUM"
+      target="_blank"
+      rel="noopener noreferrer"
+      data-aos="fade-up"
+      data-aos-delay="80"
+      class="group relative overflow-hidden flex items-center justify-between gap-4 px-5 py-4 rounded-2xl bg-white/85 dark:bg-zinc-900/75 backdrop-blur-sm border border-zinc-200/80 dark:border-zinc-800 hover:border-blush-400/80 dark:hover:border-blush-500/50 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blush-500/10 transition-all duration-200"
+    >
+      <div class="flex items-center gap-3.5 min-w-0">
+        <span class="shrink-0 w-11 h-11 rounded-xl bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 flex items-center justify-center shadow-md shadow-zinc-900/15 group-hover:scale-105 transition-transform duration-200">
+          <!-- Logo TikTok -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+          </svg>
+        </span>
+        <div class="min-w-0">
+          <p class="text-sm font-bold text-zinc-900 dark:text-white truncate">TikTok</p>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 truncate">@dailysdydy</p>
+        </div>
+      </div>
+
+      <span class="shrink-0 inline-flex items-center gap-1 text-xs font-bold text-blush-500 group-hover:translate-x-1 transition-transform duration-200">
+        Visit <span aria-hidden="true">→</span>
+      </span>
+    </a>
+  </div>
+</div>
+  </section>
+
+  <!-- 5. CONTACT -->
+  <section id="contact" class="max-w-5xl mx-auto px-5 py-14 sm:py-20">
+  <div
+    data-aos="zoom-in"
+    class="relative overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 text-zinc-900 dark:text-white p-7 sm:p-14 text-center space-y-5 sm:space-y-6 shadow-sm dark:shadow-none"
+  >
+    <div class="absolute -top-20 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full bg-blush-400/20 dark:bg-blush-500/25 blur-3xl pointer-events-none"></div>
+    <p data-aos="fade-up" data-aos-delay="100" class="relative text-xs font-bold uppercase tracking-[0.2em] text-blush-500 dark:text-blush-300">
+      Get In Touch
+    </p>
+    <h2 data-aos="fade-up" data-aos-delay="150" class="relative text-2xl sm:text-4xl font-extrabold tracking-tight">
+      Ready to Create Together?
+    </h2>
+    <p data-aos="fade-up" data-aos-delay="200" class="relative text-zinc-600 dark:text-zinc-300 max-w-md mx-auto text-sm sm:text-base">
+      Terbuka untuk peluang di bidang Marketing, Content Creation, Social Media, dan Produksi Video.
+    </p>
+    <div data-aos="fade-up" data-aos-delay="250" class="relative flex flex-col sm:flex-row justify-center gap-3 pt-1">
+      <a href="https://wa.me/6287874487550" target="_blank" rel="noopener" class="px-6 py-3.5 rounded-full bg-blush-500 hover:bg-blush-600 text-white font-semibold text-sm transition shadow-lg shadow-blush-500/25">
+        WhatsApp: 0878-7448-7550
+      </a>
+      <a href="mailto:dinaralubis4@gmail.com" class="px-6 py-3.5 rounded-full bg-zinc-100 hover:bg-zinc-200/80 dark:bg-white/10 dark:hover:bg-white/20 border border-zinc-200 dark:border-white/15 text-zinc-900 dark:text-white font-semibold text-sm transition">
+        dinaralubis4@gmail.com
+      </a>
+    </div>
+  </div>
+</section>
+
+  <footer class="text-center pb-10 text-xs text-zinc-500 dark:text-zinc-400">
+    © 2026 Dinara Savira Lubis • Ciomas, Kabupaten Bogor
+  </footer>
+
+  <script>
+    // Dark / Light Mode Toggle
+    const toggleBtn = document.getElementById('theme-toggle');
+    const iconEl = document.getElementById('theme-icon');
+    const labelEl = document.getElementById('theme-label');
+
+    function syncThemeUI() {
+      const isDark = document.documentElement.classList.contains('dark');
+      iconEl.textContent = isDark ? '☀️' : '🌙';
+      labelEl.textContent = isDark ? 'Light' : 'Dark';
+    }
+    syncThemeUI();
+
+    toggleBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      syncThemeUI();
+    });
+
+    // Mobile Hamburger Menu
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    function setMenuOpen(open) {
+      mobileMenu.classList.toggle('hidden', !open);
+      iconOpen.classList.toggle('hidden', open);
+      iconClose.classList.toggle('hidden', !open);
+      menuToggle.setAttribute('aria-expanded', String(open));
+    }
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+      setMenuOpen(!isOpen);
+    });
+
+    mobileLinks.forEach((link) => {
+      link.addEventListener('click', () => setMenuOpen(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('nav')) setMenuOpen(false);
+    });
+
+    // Hitung total views dari atribut data-views
+    const badges = Array.from(document.querySelectorAll('.video-views'));
+    let sum = 0;
+    badges.forEach((el) => {
+      const val = Number(el.dataset.views || 0);
+      sum += val;
+      el.textContent = `${val.toLocaleString('id-ID')} views`;
+    });
+    document.getElementById('total-views').textContent = `${sum.toLocaleString('id-ID')} views`;
+  </script>
+
+  <script>
+  window.addEventListener('DOMContentLoaded', () => {
+    if (window.AOS) {
+      AOS.init({
+        duration: 700,
+        easing: 'ease-out-cubic',
+        once: true,
+        offset: 60,
+      });
+    } else {
+      document.querySelectorAll('[data-aos]').forEach((el) => {
+        el.style.opacity = '1';
+        el.style.transform = 'none';
+      });
+    }
+  });
+</script>
+
+</body>
+</html>
